@@ -1,165 +1,1690 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Service Portal</title>
-    <link rel="stylesheet" href="style.css">
+
+    <title>Fixora | Smart Fixes. Trusted Pros.</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="app.css">
+
+    <!-- SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
 
-    <header>
-        <div class="logo">SupportHub</div>
-        <nav>
-            <button id="navHome" class="active" onclick="switchView('homeView')">Home</button>
-            <button id="navServices" onclick="switchView('servicesView')">Services</button>
-            <button id="navTicket" onclick="switchView('ticketView')">Submit Ticket</button>
-            <button id="navDash" onclick="switchView('dashView')">Dashboard</button>
-            <button id="navLogin" onclick="switchView('loginView')">Login</button>
-            <button id="navSignup" onclick="switchView('signupView')">Sign Up</button>
-        </nav>
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="#" class="logo">
+                <i class="fa-solid fa-bolt-lightning"></i>
+                Fix<span>ora</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="#services-overview" class="nav-link">
+                    Categories
+                </a>
+
+                <a href="#providers-section" class="nav-link">
+                    Providers
+                </a>
+
+                <a href="#workflow-section" class="nav-link">
+                    How It Works
+                </a>
+
+                <a href="#dashboard-section"
+                    class="nav-link auth-required"
+                    style="display:none;">
+                    Dashboard
+                </a>
+
+                <button
+                    id="auth-btn"
+                    class="btn btn-purple"
+                    onclick="openAuthModal()">
+
+                    <i class="fa-solid fa-user"></i>
+                    Sign In / Register
+
+                </button>
+
+                <div
+                    id="user-profile"
+                    class="user-profile"
+                    style="display:none;">
+
+                    <div class="user-badge">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <span id="user-display-name">
+                            User
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="btn btn-outline-danger"
+                        onclick="handleLogout()">
+
+                        Logout
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <header class="hero-section">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <span class="hero-badge">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Verified Professional Marketplace
+
+            </span>
+
+
+            <h1>
+
+                Smart Solutions.
+                <br>
+
+                <span class="purple-gradient-text">
+                    Trusted Professionals.
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Find trusted professionals for your home and business.
+                Describe your problem and let Fixora recommend the
+                right service instantly.
+
+            </p>
+
+
+            <!-- ================= AI SMART ASSISTANT ================= -->
+
+            <section id="ai-solver" class="ai-solver-section">
+
+                <div class="ai-glow"></div>
+
+                <div class="section-header center-text">
+
+                    <span class="ai-badge">
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        AI SMART ASSISTANT
+
+                    </span>
+
+
+                    <h2 class="section-title">
+
+                        Tell Us Your
+
+                        <span class="purple-gradient-text">
+                            Problem
+                        </span>
+
+                    </h2>
+
+
+                    <p class="section-subtitle">
+
+                        Describe your problem and our smart assistant
+                        will recommend the right service and solution.
+
+                    </p>
+
+                </div>
+
+
+                <div class="ai-container">
+
+
+                    <!-- AI INPUT -->
+
+                    <div class="ai-input-card">
+
+                        <div class="ai-icon">
+
+                            <i class="fa-solid fa-robot"></i>
+
+                        </div>
+
+
+                        <div class="ai-input-content">
+
+                            <label for="problem-input">
+
+                                What problem are you facing?
+
+                            </label>
+
+
+                            <textarea
+                                id="problem-input"
+                                rows="4"
+                                placeholder="Example: My AC is not cooling properly...">
+                            </textarea>
+
+
+                            <div class="ai-examples">
+
+                                <button
+                                    type="button"
+                                    onclick="setProblem('My AC is not cooling properly')">
+
+                                    ❄️ AC Problem
+
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    onclick="setProblem('There is water leaking from my pipe')">
+
+                                    🚰 Water Leak
+
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    onclick="setProblem('My room light is not working')">
+
+                                    ⚡ Light Problem
+
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    onclick="setProblem('I need deep cleaning for my house')">
+
+                                    🧹 Cleaning
+
+                                </button>
+
+                            </div>
+
+
+                            <button
+                                class="ai-solve-btn"
+                                type="button"
+                                onclick="solveProblem()">
+
+                                <i class="fa-solid fa-sparkles"></i>
+
+                                Find Smart Solution
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AI RESULT -->
+
+                    <div
+                        id="ai-result"
+                        class="ai-result-card">
+
+                        <div class="ai-result-top">
+
+                            <div class="result-icon">
+
+                                <i class="fa-solid fa-lightbulb"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    AI RECOMMENDATION
+                                </span>
+
+                                <h3 id="ai-service">
+                                    Your solution will appear here
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="solution-box">
+
+                            <h4>
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                                Suggested Solution
+
+                            </h4>
+
+
+                            <p id="ai-solution">
+
+                                Enter your problem above and click
+                                "Find Smart Solution".
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="ai-action">
+
+                            <div>
+
+                                <small>
+                                    Recommended Service
+                                </small>
+
+                                <strong id="ai-service-name">
+                                    ---
+                                </strong>
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                onclick="bookAIService()">
+
+                                Book This Service
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= SEARCH ================= -->
+
+            <div class="hero-search-wrapper">
+
+                <div class="search-input-group">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Search plumbing, electrical, cleaning..."
+                        oninput="filterServices()">
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= STATS ================= -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <h3>10K+</h3>
+
+                    <p>
+                        Verified Pros
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h3>99.8%</h3>
+
+                    <p>
+                        Satisfaction
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h3>15 Min</h3>
+
+                    <p>
+                        Avg Response
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h3>24/7</h3>
+
+                    <p>
+                        Support
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </header>
 
-    <div class="user-bar">
-        <span id="userStatus">Status: Logged Out</span>
-        <button id="btnLogout" class="btn-logout" style="display:none;">Logout</button>
-    </div>
 
-    <section id="homeView" class="view-section active">
-        <div class="hero">
-            <h1>24/7 Fast & Reliable Customer Support</h1>
-            <p>Hum aapki madad ke liye har waqt tayyar hain! Apni query submit karein ya direct dashboard check karein.</p>
-        </div>
-    </section>
+    <!-- ================= MAIN ================= -->
 
-    <section id="servicesView" class="view-section">
-        <h2 class="section-title">Our Services</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="icon">🛠️</div>
-                <h3>Electrical Systems</h3>
-<p>Complete solution for leak detection, pipe repair, boiler installation, and drainage clearing.
+    <main class="main-layout">
 
-Pipe Fitting & Repair
-Water Heater Service
-Sewer Line Cleaning</p>  </div>
-            <div class="service-card">
-                <div class="icon">💳</div>
-                <h3>Billing & Refunds</h3>
-                <p>Invoices verification, failed transactions, recurring billing problems, aur smooth refund processing.</p>
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section
+            id="dashboard-section"
+            class="dashboard-section"
+            style="display:none;">
+
+            <div class="section-header">
+
+                <h2 class="section-title">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    Real-Time
+
+                    <span class="purple-gradient-text">
+                        Control Center
+                    </span>
+
+                </h2>
+
+
+                <p
+                    class="section-subtitle"
+                    id="dashboard-title">
+
+                    Track your bookings and manage requests.
+
+                </p>
+
             </div>
-            <div class="service-card">
-                <div class="icon">🔒</div>
-                <h3>Account & Security</h3>
-                <p>Password reset, 2-Factor Authentication setup, aur profile management me mukammal rehnumai.</p>
-            </div>
-            <div class="service-card">
-                <div class="icon">📦</div>
-                <h3>Order Tracking</h3>
-                <p>Apne orders ka real-time status, delivery schedule, aur shipment updates ki jankari paein.</p>
-            </div>
-        </div>
-    </section>
 
-    <section id="signupView" class="view-section">
-        <div class="card-form">
-            <h2>Create Account</h2>
-            <form id="signupForm">
-                <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email" id="signupEmail" required placeholder="email@example.com">
-                </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" id="signupPassword" required placeholder="Minimum 6 characters">
-                </div>
-                <button type="submit" class="btn-action">Sign Up</button>
-            </form>
-        </div>
-    </section>
 
-    <section id="loginView" class="view-section">
-        <div class="card-form">
-            <h2>Login</h2>
-            <form id="loginForm">
-                <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email" id="loginEmail" required placeholder="email@example.com">
-                </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" id="loginPassword" required placeholder="Apna password likhein">
-                </div>
-                <button type="submit" class="btn-action">Login</button>
-            </form>
-        </div>
-    </section>
+            <div
+                id="dashboard-content"
+                class="dashboard-grid">
 
-    <section id="ticketView" class="view-section">
-        <div class="card-form" style="max-width: 600px;">
-            <h2>Submit Support Ticket</h2>
-            <form id="ticketForm">
-                <div class="form-group">
-                    <label>Full Name</label>
-                    <input type="text" id="custName" required placeholder="Apna poora naam likhein">
-                </div>
-                <div class="form-group">
-                    <label>Service Category</label>
-                    <input type="text" id="custService" required placeholder="e.g. Technical / Billing / Account">
-                </div>
-                <div class="form-group">
-                    <label>Problem Description</label>
-                    <textarea id="custMessage" rows="4" required placeholder="Apne maslay ki poori tafseel likhein"></textarea>
-                </div>
-                <button type="submit" class="btn-action">Submit Ticket</button>
-            </form>
-        </div>
-    </section>
-
-    <section id="dashView" class="view-section">
-        <h2 style="color: var(--primary-red); margin-bottom: 1.5rem;">Real-time Tickets Dashboard</h2>
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>User Email</th>
-                        <th>Name</th>
-                        <th>Service</th>
-                        <th>Message</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="ticketsTableBody">
-                    <tr><td colspan="5">Loading tickets...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h4>SupportHub</h4>
-                <p>24/7 Dedicated Support Portal providing seamless user assistance and issue resolution.</p>
             </div>
-            <div class="footer-section">
-                <h4>Quick Links</h4>
-                <a href="#" onclick="switchView('homeView')">Home</a>
-                <a href="#" onclick="switchView('servicesView')">Services</a>
-                <a href="#" onclick="switchView('ticketView')">Submit Ticket</a>
+
+        </section>
+
+
+        <!-- ================= SERVICES ================= -->
+
+        <section
+            id="services-overview"
+            class="services-overview-section">
+
+
+            <div class="section-header center-text">
+
+                <span class="section-badge">
+
+                    <i class="fa-solid fa-layer-group"></i>
+
+                    OUR SERVICES
+
+                </span>
+
+
+                <h2 class="section-title">
+
+                    Explore Our
+
+                    <span class="purple-gradient-text">
+                        Smart Services
+                    </span>
+
+                </h2>
+
+
+                <p class="section-subtitle">
+
+                    Professional services for your everyday
+                    home and business needs.
+
+                </p>
+
             </div>
-            <div class="footer-section">
-                <h4>Contact Info</h4>
-                <p>Email: support@hub.com</p>
-                <p>Phone: +92 300 1234567</p>
-                <p>Location: Karachi, Pakistan</p>
+
+
+            <!-- IMPORTANT GRID WRAPPER -->
+
+            <div class="catalog-grid">
+
+
+                <!-- ================= PLUMBING ================= -->
+
+                <div
+                    class="catalog-card"
+                    data-category="Plumbing">
+
+                    <div class="icon-box">
+
+                        <i class="fa-solid fa-faucet-drip"></i>
+
+                    </div>
+
+
+                    <div class="card-content">
+
+                        <span class="service-tag">
+                            PLUMBING
+                        </span>
+
+
+                        <h3>
+                            FlowFix Plumbing
+                        </h3>
+
+
+                        <p>
+
+                            Fast solutions for water leaks,
+                            blocked drains and pipe problems.
+
+                        </p>
+
+
+                        <ul class="service-list">
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Pipe Repair
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Water Leak Fix
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Drain Cleaning
+                            </li>
+
+                        </ul>
+
+
+                        <button
+                            class="service-btn"
+                            type="button"
+                            onclick="setProblem('There is water leaking from my pipe')">
+
+                            Find Solution
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= ELECTRICAL ================= -->
+
+                <div
+                    class="catalog-card"
+                    data-category="Electrical">
+
+                    <div class="icon-box">
+
+                        <i class="fa-solid fa-bolt"></i>
+
+                    </div>
+
+
+                    <div class="card-content">
+
+                        <span class="service-tag">
+                            ELECTRICAL
+                        </span>
+
+
+                        <h3>
+                            VoltCare Electrical
+                        </h3>
+
+
+                        <p>
+
+                            Professional electrical solutions
+                            for lights, switches and wiring.
+
+                        </p>
+
+
+                        <ul class="service-list">
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Wiring Repair
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Light Installation
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Circuit Repair
+                            </li>
+
+                        </ul>
+
+
+                        <button
+                            class="service-btn"
+                            type="button"
+                            onclick="setProblem('My room light is not working')">
+
+                            Find Solution
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= CLEANING ================= -->
+
+                <div
+                    class="catalog-card"
+                    data-category="Cleaning">
+
+                    <div class="icon-box">
+
+                        <i class="fa-solid fa-broom"></i>
+
+                    </div>
+
+
+                    <div class="card-content">
+
+                        <span class="service-tag">
+                            CLEANING
+                        </span>
+
+
+                        <h3>
+                            PureNest Cleaning
+                        </h3>
+
+
+                        <p>
+
+                            Reliable home and office cleaning
+                            for a fresh environment.
+
+                        </p>
+
+
+                        <ul class="service-list">
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Deep Cleaning
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Sofa Cleaning
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Office Cleaning
+                            </li>
+
+                        </ul>
+
+
+                        <button
+                            class="service-btn"
+                            type="button"
+                            onclick="setProblem('I need deep cleaning for my house')">
+
+                            Find Solution
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= AC ================= -->
+
+                <div
+                    class="catalog-card"
+                    data-category="AC Repair">
+
+                    <div class="icon-box">
+
+                        <i class="fa-solid fa-snowflake"></i>
+
+                    </div>
+
+
+                    <div class="card-content">
+
+                        <span class="service-tag">
+                            AC & COOLING
+                        </span>
+
+
+                        <h3>
+                            CoolFlow AC Care
+                        </h3>
+
+
+                        <p>
+
+                            AC maintenance, cooling problems,
+                            cleaning and repair services.
+
+                        </p>
+
+
+                        <ul class="service-list">
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                AC Cooling Fix
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                AC Cleaning
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                AC Checkup
+                            </li>
+
+                        </ul>
+
+
+                        <button
+                            class="service-btn"
+                            type="button"
+                            onclick="setProblem('My AC is not cooling properly')">
+
+                            Find Solution
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= PAINTING ================= -->
+
+                <div
+                    class="catalog-card"
+                    data-category="Painting">
+
+                    <div class="icon-box">
+
+                        <i class="fa-solid fa-paint-roller"></i>
+
+                    </div>
+
+
+                    <div class="card-content">
+
+                        <span class="service-tag">
+                            PAINTING
+                        </span>
+
+
+                        <h3>
+                            ColorCraft Studio
+                        </h3>
+
+
+                        <p>
+
+                            Modern painting and interior
+                            decoration for your space.
+
+                        </p>
+
+
+                        <ul class="service-list">
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Interior Painting
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Wall Design
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Waterproofing
+                            </li>
+
+                        </ul>
+
+
+                        <button
+                            class="service-btn"
+                            type="button"
+                            onclick="setProblem('I need painting for my house')">
+
+                            Find Solution
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= HOME REPAIR ================= -->
+
+                <div
+                    class="catalog-card"
+                    data-category="Home Repair">
+
+                    <div class="icon-box">
+
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+
+                    </div>
+
+
+                    <div class="card-content">
+
+                        <span class="service-tag">
+                            HOME REPAIR
+                        </span>
+
+
+                        <h3>
+                            HandyHome Repairs
+                        </h3>
+
+
+                        <p>
+
+                            Furniture repair, doors,
+                            cabinets and general home fixes.
+
+                        </p>
+
+
+                        <ul class="service-list">
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Furniture Repair
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Door Repair
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Cabinet Setup
+                            </li>
+
+                        </ul>
+
+
+                        <button
+                            class="service-btn"
+                            type="button"
+                            onclick="setProblem('I need home repair service')">
+
+                            Find Solution
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
             </div>
+
+        </section>
+
+
+        <!-- ================= FILTER ================= -->
+
+        <section class="filter-section">
+
+            <div class="filter-wrapper">
+
+                <span class="filter-label">
+                    Filter Category:
+                </span>
+
+
+                <div class="category-chips">
+
+                    <button
+                        class="chip active"
+                        onclick="filterCategory('all', this)">
+
+                        All Experts
+
+                    </button>
+
+
+                    <button
+                        class="chip"
+                        onclick="filterCategory('Plumbing', this)">
+
+                        Plumbing
+
+                    </button>
+
+
+                    <button
+                        class="chip"
+                        onclick="filterCategory('Electrical', this)">
+
+                        Electrical
+
+                    </button>
+
+
+                    <button
+                        class="chip"
+                        onclick="filterCategory('Cleaning', this)">
+
+                        Cleaning
+
+                    </button>
+
+
+                    <button
+                        class="chip"
+                        onclick="filterCategory('AC Repair', this)">
+
+                        AC Repair
+
+                    </button>
+
+
+                    <button
+                        class="chip"
+                        onclick="filterCategory('Painting', this)">
+
+                        Painting
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROVIDERS ================= -->
+
+        <section
+            id="providers-section"
+            class="providers-section">
+
+
+            <div class="section-header">
+
+                <h2 class="section-title">
+
+                    Verified
+
+                    <span class="purple-gradient-text">
+                        Service Providers
+                    </span>
+
+                </h2>
+
+
+                <p class="section-subtitle">
+
+                    Select an expert and request a booking.
+
+                </p>
+
+            </div>
+
+
+            <div
+                id="providers-grid"
+                class="grid-container">
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HOW IT WORKS ================= -->
+
+        <section
+            id="workflow-section"
+            class="workflow-section">
+
+
+            <div class="section-header center-text">
+
+                <span class="section-badge">
+
+                    <i class="fa-solid fa-route"></i>
+
+                    SIMPLE PROCESS
+
+                </span>
+
+
+                <h2 class="section-title">
+
+                    How
+
+                    <span class="purple-gradient-text">
+                        Fixora Works
+                    </span>
+
+                </h2>
+
+
+                <p class="section-subtitle">
+
+                    From problem to solution in four simple steps.
+
+                </p>
+
+            </div>
+
+
+            <div class="workflow-steps">
+
+
+                <div class="step-card">
+
+                    <div class="step-num">
+                        01
+                    </div>
+
+                    <i class="fa-solid fa-magnifying-glass step-icon"></i>
+
+                    <h4>
+                        Find a Service
+                    </h4>
+
+                    <p>
+
+                        Search for the service you need
+                        or describe your problem to AI.
+
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <div class="step-num">
+                        02
+                    </div>
+
+                    <i class="fa-solid fa-calendar-check step-icon"></i>
+
+                    <h4>
+                        Book a Professional
+                    </h4>
+
+                    <p>
+
+                        Select a verified provider,
+                        date and convenient time.
+
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <div class="step-num">
+                        03
+                    </div>
+
+                    <i class="fa-solid fa-bolt step-icon"></i>
+
+                    <h4>
+                        Provider Responds
+                    </h4>
+
+                    <p>
+
+                        Your provider can accept or
+                        manage your service request.
+
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <div class="step-num">
+                        04
+                    </div>
+
+                    <i class="fa-solid fa-star step-icon"></i>
+
+                    <h4>
+                        Complete & Review
+                    </h4>
+
+                    <p>
+
+                        Complete your service and
+                        share your experience.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+
+            <div class="footer-brand">
+
+                <a href="#" class="logo">
+
+                    <i class="fa-solid fa-bolt-lightning"></i>
+
+                    Fix<span>ora</span>
+
+                </a>
+
+
+                <p>
+
+                    Smart service booking that connects
+                    customers with trusted professionals.
+
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="#services-overview">
+                    Services
+                </a>
+
+                <a href="#providers-section">
+                    Providers
+                </a>
+
+                <a href="#workflow-section">
+                    How It Works
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Platform
+                </h4>
+
+                <a href="#">
+                    Smart AI Assistant
+                </a>
+
+                <a href="#">
+                    Secure Booking
+                </a>
+
+                <a href="#">
+                    Customer Reviews
+                </a>
+
+            </div>
+
         </div>
+
+
         <div class="footer-bottom">
-            <p>&copy; 2026 SupportHub Portal. All Rights Reserved.</p>
+
+            <p>
+
+                © 2026 Fixora.
+                Smart Fixes. Trusted Pros.
+
+            </p>
+
         </div>
+
     </footer>
 
-    <script type="module" src="app.js"></script>
+
+    <!-- ================= AUTH MODAL ================= -->
+
+    <div
+        id="auth-modal"
+        class="modal">
+
+
+        <div class="modal-content">
+
+            <span
+                class="close-btn"
+                onclick="closeAuthModal()">
+
+                &times;
+
+            </span>
+
+
+            <div class="tab-header">
+
+                <button
+                    id="tab-login"
+                    class="tab-btn active"
+                    onclick="switchAuthTab('login')">
+
+                    Login
+
+                </button>
+
+
+                <button
+                    id="tab-register"
+                    class="tab-btn"
+                    onclick="switchAuthTab('register')">
+
+                    Register
+
+                </button>
+
+            </div>
+
+
+            <!-- LOGIN -->
+
+            <form
+                id="login-form"
+                onsubmit="handleLogin(event)">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="login-email"
+                        placeholder="you@example.com"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="login-password"
+                        placeholder="Enter password"
+                        required>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-purple btn-block">
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+
+                    Sign In
+
+                </button>
+
+            </form>
+
+
+            <!-- REGISTER -->
+
+            <form
+                id="register-form"
+                onsubmit="handleRegister(event)"
+                style="display:none;">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reg-name"
+                        placeholder="Your name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="reg-email"
+                        placeholder="you@example.com"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="reg-password"
+                        placeholder="Create password"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Account Role
+                    </label>
+
+                    <select id="reg-role">
+
+                        <option value="customer">
+                            Customer — Book Services
+                        </option>
+
+                        <option value="provider">
+                            Provider — Accept Jobs
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-purple btn-block">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= BOOKING MODAL ================= -->
+
+    <div
+        id="booking-modal"
+        class="modal">
+
+
+        <div class="modal-content">
+
+            <span
+                class="close-btn"
+                onclick="closeBookingModal()">
+
+                &times;
+
+            </span>
+
+
+            <h3>
+                <i class="fa-solid fa-calendar-check"></i>
+
+                Book Service
+
+            </h3>
+
+
+            <p
+                id="booking-provider-name"
+                class="modal-subtitle">
+
+            </p>
+
+
+            <form
+                id="booking-form"
+                onsubmit="submitBooking(event)">
+
+
+                <input
+                    type="hidden"
+                    id="booking-provider-id">
+
+
+                <input
+                    type="hidden"
+                    id="booking-service-name">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Preferred Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="booking-date"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Time Slot
+                    </label>
+
+                    <input
+                        type="time"
+                        id="booking-time"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Location Address
+                    </label>
+
+                    <input
+                        type="text"
+                        id="booking-location"
+                        placeholder="Street / Area / City"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Job Description
+                    </label>
+
+                    <textarea
+                        id="booking-desc"
+                        rows="4"
+                        placeholder="Describe your service requirement..."
+                        required>
+                    </textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-purple btn-block">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Confirm Booking
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= REVIEW MODAL ================= -->
+
+    <div
+        id="review-modal"
+        class="modal">
+
+
+        <div class="modal-content">
+
+            <span
+                class="close-btn"
+                onclick="closeReviewModal()">
+
+                &times;
+
+            </span>
+
+
+            <h3>
+
+                <i class="fa-solid fa-star"></i>
+
+                Rate & Review
+
+            </h3>
+
+
+            <form
+                id="review-form"
+                onsubmit="submitReview(event)">
+
+
+                <input
+                    type="hidden"
+                    id="review-booking-id">
+
+
+                <input
+                    type="hidden"
+                    id="review-provider-id">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Rating
+                    </label>
+
+                    <select
+                        id="review-rating"
+                        required>
+
+                        <option value="5">
+                            ⭐⭐⭐⭐⭐ — Excellent
+                        </option>
+
+                        <option value="4">
+                            ⭐⭐⭐⭐ — Good
+                        </option>
+
+                        <option value="3">
+                            ⭐⭐⭐ — Average
+                        </option>
+
+                        <option value="2">
+                            ⭐⭐ — Poor
+                        </option>
+
+                        <option value="1">
+                            ⭐ — Needs Improvement
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Your Feedback
+                    </label>
+
+                    <textarea
+                        id="review-text"
+                        rows="4"
+                        placeholder="Tell us about your experience..."
+                        required>
+                    </textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-purple btn-block">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    Submit Review
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script
+        type="module"
+        src="script.js">
+    </script>
+
 </body>
+
 </html>
